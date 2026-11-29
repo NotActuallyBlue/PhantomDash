@@ -32,7 +32,7 @@ lights, nothing else. **You set it up from your phone**, once or twice, sitting 
   ![The idle screen while Simos.app has the car](img/app_connected.png)
 
 * **Set up from your phone:** pair the dongle, choose the gauges, theme, units, the engine list, the clock, update the firmware, and load a new list of values if you are sent one (no computer needed). The dash is a live view; it does not record (logging is done in Simos.app).
-* **ECU detection:** the dash reads which engine computer the car has (through the dongle) and picks the matching list of values by itself. You can still choose by hand.
+* **ECU detection:** the dash reads which ECU the car has (through the dongle) and picks the matching list of values by itself. You can still choose by hand.
 * **Pure gauge view while driving:** above 10 mph the phone page refuses changes, so nobody fiddles with it on the move.
 
 ## What you need
@@ -43,17 +43,17 @@ lights, nothing else. **You set it up from your phone**, once or twice, sitting 
 
 ## Supported cars
 
-PhantomDASH reads what the engine computer answers to standard diagnostic requests, through the PhantomCAN dongle. It is built for the **Simos 18** engine computers of the 2.0 and 1.8 TSI (EA888 Gen 3) engines in MQB cars, and also has a list for the Mk8.
+PhantomDASH reads what the ECU answers to standard diagnostic requests, through the PhantomCAN dongle. It's built for the **Simos 18** ECUs of the 2.0 and 1.8 TSI (EA888 Gen 3) engines in MQB cars, and also has a list for the Mk8.
 
-| Engine computer | Software code the car reports | Status |
+| ECU | Software code the car reports | Status |
 |---|---|---|
-| Simos 18.1 / 18.6 | `SC8...` | **Supported.** The dash reads the engine computer's identity from the car and, with **Engine list** on automatic, picks the list for it. |
+| Simos 18.1 / 18.6 | `SC8...` | **Supported.** The dash reads the ECU's identity from the car and, with **Engine list** on automatic, picks the list for it. |
 | Simos 18.10 | `SCG...` | **Uses the same list as the Mk7.** If a value looks wrong, choose the list by hand under **Engine list** on the phone page. |
-| Simos 19 (Gen 4, Mk8 and newer) | `SCR...` and others | **Logging supported.** The dash reads the engine computer's identity and loads the Mk8 list by itself. Flashing these cars is not supported yet. |
+| Simos 19 (Gen 4, Mk8 and newer) | `SCR...` and others | **Logging supported.** The dash reads the ECU's identity and loads the Mk8 list by itself. Flashing these cars is not supported yet. |
 
 Other engines and cars may work with the OBD-II list (the standard emissions-related values).
 
-**Kinds of lists.** Mode 22 lists (the engine computer's standard identifiers) are what the dash uses by default. HSL lists (high-speed logging, marked "(HSL)" in the list picker) need a tune with the HSL patch; the dongle supports them for the engine computer and the DSG gearbox. On automatic, a computer that refuses HSL gets its mode 22 list instead.
+**Kinds of lists.** Mode 22 lists (the ECU's standard identifiers) are what the dash uses by default. HSL lists (high-speed logging, marked "(HSL)" in the list picker) need a tune with the HSL patch; the dongle supports them for the ECU and the DSG gearbox (TCU). On automatic, a module that refuses HSL gets its mode 22 list instead.
 
 
 ## First start
@@ -74,7 +74,7 @@ It looks and works like your phone's own settings: grouped lists, switches and s
 ![The setup page on a phone](img/phone_setup.png)
 
 * **Gauges tab**
-  * **Status:** the engine computer the dongle found, the list in use, the dongle link.
+  * **Status:** the ECU the dongle found, the list in use, the dongle link.
   * **Gauges:** tap a gauge to choose what it shows from the list; clear the max values.
   * **Warning limits:** for each gauge shown, the stock yellow and red limits and where they come from, and fields to set your own if your car is tuned (**Stock** goes back).
   * **Engine list:** automatic (the dash picks the list from the car: the faster HSL list when your tune's software has one, else mode 22) or choose by hand. **Automatic follows** the engine (the default) or the DSG gearbox; the dash shows one of them at a time, and with the gearbox it still reads engine speed and road speed from the engine for the shift lights and the driving lock. Switching between them clears the gauges the other list does not have, so set your gauges again afterwards.
@@ -85,7 +85,7 @@ It looks and works like your phone's own settings: grouped lists, switches and s
   * **Brightness:** a day and a night level, and the night hours.
 * **Dash tab**
   * **Units:** imperial or metric.
-  * **Pairing:** disconnect any phone app from the dongle, hold **BOOT** on the dongle until its screen says **PAIR DASH** (about 4 seconds) and let go, then tap **Pair with the dongle**. Both screens show the same six digits: tap **Same code** on the page, then press **KEY** on the dongle. If they differ, tap **Different**.
+  * **Pairing:** close any app connected to the dongle, hold **BOOT** (the left button) on the dongle until its screen says **Let go to Pair dash** (about 4 seconds) and let go, then tap **Pair with the dongle**. Both screens show the same six digits: tap **Same code** on the page, then press **KEY** (the right button) on the dongle. If they differ, tap **Different** (or press **BOOT** on the dongle). Arrows on the dongle's screen point at both buttons.
   * **Clock:** it sets itself from your phone when you open the page; there is also a button.
   * **Phone and Wi-Fi:** the dash's network and password, how to add the page to your Home Screen, and a QR code on the dash for another phone.
 * **Update tab:** check for a new firmware, update it, load a new list of values, or download the dash's log to send with a problem.
@@ -130,7 +130,7 @@ If the problem may be the dongle's side, send its log too (see the PhantomCAN do
 | The gauges show `--` and **NO DATA** | The dongle is linked, but no values have come for a few seconds: the car is not answering it. If it stays, turn the ignition off and on, or unplug the dongle and plug it back in, and send both logs (see [Sending a log](#sending-a-log)). |
 | The gauges show `--` | The dongle is connected but the car has not answered yet, or the value is not offered by the list in use. |
 | The idle screen (logo and **APP CONNECTED**) stays | A phone app (Simos.app) is still connected to the dongle, perhaps in the background on your phone: close it. The gauges come back a few seconds after it disconnects. If the dongle lost power during the app session, the dash shows **NO DONGLE** after an hour, or at once when the ignition is turned off and on. |
-| An HSL list shows nothing | The engine computer or the gearbox did not accept HSL (it needs a tune with the HSL patch). Choose a mode 22 list, or turn on automatic, which does so by itself. |
+| An HSL list shows nothing | The ECU or the gearbox didn't accept HSL (it needs a tune with the HSL patch). Choose a mode 22 list, or turn on automatic, which does so by itself. |
 | The night brightness never changes | It needs the dash's clock. The clock sets itself from your phone when you open the page, but it keeps the time with the power off only if a coin cell (CR927) sits in the board's battery holder. |
 | The page says "No list of values loaded" | Load the list file (`.pdv`) you were sent under **Update**, LIST OF VALUES. |
 | "Not while driving" | The car is moving faster than 10 mph; slow down or stop. |
@@ -141,7 +141,7 @@ If the problem may be the dongle's side, send its log too (see the PhantomCAN do
 
 ## Safety and legal
 
-PhantomDASH shows what the engine computer reports. It is not a substitute for the car's own warning lights and gauges, and its warning limits are not a safety system: they are general limits for the engine on a Stage 1 or Stage 2 tune, or values you set yourself, so check them against what your car and its tune allow. Do not use the phone page while driving (it refuses changes above 10 mph). Use at your own risk; there is no warranty. The dash does not change anything in the car.
+PhantomDASH shows what the ECU reports. It is not a substitute for the car's own warning lights and gauges, and its warning limits are not a safety system: they are general limits for the engine on a Stage 1 or Stage 2 tune, or values you set yourself, so check them against what your car and its tune allow. Do not use the phone page while driving (it refuses changes above 10 mph). Use at your own risk; there is no warranty. The dash does not change anything in the car.
 It does not hide or alter any fault codes or emissions data.
 
 PhantomDASH and Ghostwerks are names of this product and its maker. Simos.app is a separate product by its own developer. PhantomDASH works beside it through the PhantomCAN dongle; it is not made, sponsored, endorsed or supported by them.
