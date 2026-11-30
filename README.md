@@ -3,6 +3,8 @@
 An in-car digital dash for VAG cars. It shows live engine data from a [PhantomCAN](https://github.com/NotActuallyBlue/PhantomCAN) dongle on a 5-inch screen: big gauges and shift
 lights, nothing else. **You set it up from your phone**, once or twice, sitting back in the seat instead of reaching into the dash. No app to install: the dash serves its own web page.
 
+<p align="center"><img src="img/in_car_live.jpg" width="720" alt="PhantomDASH on a windshield mount in a Golf GTI at dusk, six live gauges"></p>
+
 **Your PhantomDASH comes ready to use,** with its firmware and the list of values installed.
 
 **Firmware downloads** will appear in this page's [Releases](../../releases) section: the update file (`phantomdash.bin`) and a checksum file. Until the first one, the firmware your dash came with is the newest.
@@ -14,6 +16,8 @@ lights, nothing else. **You set it up from your phone**, once or twice, sitting 
 ---
 
 ## What it does
+
+<p align="center"><img src="img/in_car_live.gif" width="560" alt="PhantomDASH live in the car: the gauges move as the engine revs"></p>
 
 ![The dash at night (Pure Dark): four gauges and the shift lights](img/gauges.png)
 
@@ -57,6 +61,8 @@ Other engines and cars may work with the OBD-II list (the standard emissions-rel
 
 
 ## First start
+
+<p align="center"><img src="img/in_car_startup.jpg" width="520" alt="PhantomDASH starting up in daylight: the Ghostwerks PhantomDASH screen"></p>
 
 When the dash starts it shows a welcome screen with two QR codes:
 
