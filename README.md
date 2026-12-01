@@ -1,21 +1,28 @@
 # PhantomDASH
 
-An in-car digital dash for VAG cars. It shows live engine data from a [PhantomCAN](https://github.com/NotActuallyBlue/PhantomCAN) dongle on a 5-inch screen: big gauges and shift
-lights, nothing else. **You set it up from your phone**, once or twice, sitting back in the seat instead of reaching into the dash. No app to install: the dash serves its own web page.
+**A 5-inch digital dash for your VW or Audi.** Big, clean gauges and a shift light on your windshield, fed live by your
+[PhantomCAN](https://github.com/NotActuallyBlue/PhantomCAN) dongle. You set it up from your phone, sitting in the seat. There's no app to install.
 
 <p align="center"><img src="img/in_car_live.jpg" width="720" alt="PhantomDASH on a windshield mount in a Golf GTI at dusk, six live gauges"></p>
 
-**Your PhantomDASH comes ready to use,** with its firmware and the list of values installed.
+**What you get**
 
-**Firmware downloads** will appear in this page's [Releases](../../releases) section: the update file (`phantomdash.bin`) and a checksum file. Until the first one, the firmware your dash came with is the newest.
+* **Gauges you read at a glance:** four or six big numbers, a shift-light bar, and colors that turn yellow, then red, when something's off.
+* **Made for tuned cars:** warning limits set for a Stage 1 or Stage 2 EA888 out of the box, and you can enter your own tune's numbers.
+* **Looks right day and night:** eleven themes that switch at sunset by themselves, seven number fonts, and brightness that follows the clock.
+* **HSL when your tune has it,** mode 22 when it doesn't. It figures out your car and picks for you.
+* **Hands off while driving:** settings lock above 10 mph, so nobody fiddles with it on the move.
 
-**Contents:** [What it does](#what-it-does) · [What you need](#what-you-need) · [Supported cars](#supported-cars) · [First start](#first-start) ·
+**It comes ready to use,** with its firmware and the list of values installed. Firmware updates will show up in this page's
+[Releases](../../releases) (`phantomdash.bin` and a checksum file). Until the first one, what your dash came with is the newest.
+
+**Contents:** [The details](#the-details) · [What you need](#what-you-need) · [Supported cars](#supported-cars) · [First start](#first-start) ·
 [The phone page](#the-phone-page) · [Driving lockout](#driving-lockout) · [Updating the firmware](#updating-the-firmware) ·
-[Troubleshooting](#troubleshooting) · [Safety and legal](#safety-and-legal) · [Credits and licences](#credits-and-licences)
+[Troubleshooting](#troubleshooting) · [Safety and legal](#safety-and-legal) · [Credits and licenses](#credits-and-licenses)
 
 ---
 
-## What it does
+## The details
 
 <p align="center"><img src="img/in_car_live.gif" width="560" alt="PhantomDASH live in the car: the gauges move as the engine revs"></p>
 
@@ -25,10 +32,10 @@ lights, nothing else. **You set it up from your phone**, once or twice, sitting 
 
 * **Three layouts: Quad (four big gauges), Grid (six) and Focus (one large and three small)** (by default boost, oil temperature, knock and coolant temperature, then intake air temperature and battery voltage). You choose what each gauge shows from your phone, and each number is sized automatically to fill its gauge.
 * **Start-up sweep:** at power-on a tachometer sweeps to 8,000 rpm and back, then the gauges appear and the shift lights and scales sweep once, like an instrument cluster (the second sweep can be switched off).
-* **Day and night themes:** eleven themes. Five light ones for the day, named after the time of day (Daybreak, High Noon, Afternoon, Golden Hour, and the soft Pastel Day; dark numbers on a light backdrop, easiest to read in direct sun) and six dark ones for the night (Pure Dark, Indigo, Magma, Aviation Amber, Phosphor, Pastel Night). Each has its own number colour, and the numbers have a soft glow at night and a light shadow by day. The two pastel themes also have rounder shapes. The dash switches between your day and night theme automatically at the night hours (the same schedule as the brightness), and picks the right one before the first frame at power-on. Or keep one theme at any time of day.
-* **Your look:** seven number fonts (clean, digital, italic, condensed, wide, technical, rounded), gauges in the open style with thin lines between them or on cards, a thin scale under each number in the theme's colour (warning zones marked, the max value as a tick), and shift lights in green-to-red or the theme's colours.
+* **Day and night themes:** eleven themes. Five light ones for the day, named after the time of day (Daybreak, High Noon, Afternoon, Golden Hour, and the soft Pastel Day; dark numbers on a light backdrop, easiest to read in direct sun) and six dark ones for the night (Pure Dark, Indigo, Magma, Aviation Amber, Phosphor, Pastel Night). Each has its own number color, and the numbers have a soft glow at night and a light shadow by day. The two pastel themes also have rounder shapes. The dash switches between your day and night theme automatically at the night hours (the same schedule as the brightness), and picks the right one before the first frame at power-on. Or keep one theme at any time of day.
+* **Your look:** seven number fonts (clean, digital, italic, condensed, wide, technical, rounded), gauges in the open style with thin lines between them or on cards, a thin scale under each number in the theme's color (warning zones marked, the max value as a tick), and shift lights in green-to-red or the theme's colors.
 * **Shift lights:** a bar of 16 lights across the top that fills from green to red over the whole rev range, from 1,500 rpm (idle shows nothing) to 6,000 rpm, where the tachometer's red zone starts and the whole bar flashes red.
-* **Warning colours:** a gauge turns yellow, then red. Most cars this dash goes into are tuned, so it comes with limits for an EA888 Gen 3 on a Stage 1 or Stage 2 tune: yellow where a stock or Stage 1 car reaches its limit, red at a Stage 2 ceiling (for example boost 1.85 / 2.05 bar, 26.8 / 29.7 psi; turbo speed 189 / 212 thousand rpm, and higher for an IS38 turbo, which the dash recognises from your car or you choose on the phone page; coolant 110 / 116 °C, 230 / 241 °F; oil 125 / 135 °C, 257 / 275 °F; lambda yellow at 0.85 and below, red at 0.75). Set your own tune's values on the phone page; one tap goes back to these. A gauge in the red also flashes its frame, so it catches your eye when you are not looking at it.
+* **Warning colors:** a gauge turns yellow, then red. Most cars this dash goes into are tuned, so it comes with limits for an EA888 Gen 3 on a Stage 1 or Stage 2 tune: yellow where a stock or Stage 1 car reaches its limit, red at a Stage 2 ceiling (for example boost 1.85 / 2.05 bar, 26.8 / 29.7 psi; turbo speed 189 / 212 thousand rpm, and higher for an IS38 turbo, which the dash recognizes from your car or you choose on the phone page; coolant 110 / 116 °C, 230 / 241 °F; oil 125 / 135 °C, 257 / 275 °F; lambda yellow at 0.85 and below, red at 0.75). Set your own tune's values on the phone page; one tap goes back to these. A gauge in the red also flashes its frame, so it catches your eye when you are not looking at it.
 * **Max values:** each gauge shows the highest value since the dash started (the lowest for knock). Clear them from the phone page.
 * **Brightness:** a day and a night level, set from the phone page; the night level follows the dash's clock. The screen also says why the gauges are empty: NO DONGLE, CAR OFF or NO DATA.
 * **While a phone app has the car:** when Simos.app connects to the dongle, the dash shows an idle screen with the logo, the time and **DONGLE ACTIVE · APP CONNECTED**, and goes back to the gauges a few seconds after the app disconnects.
@@ -87,7 +94,7 @@ It looks and works like your phone's own settings: grouped lists, switches and s
 * **Look tab**
   * **Theme:** automatic day and night (choose a day theme and a night theme), or one theme always.
   * **Layout:** Quad, Grid or Focus; Open (thin lines between the gauges) or Cards.
-  * **Numbers and details:** seven number fonts; the scale under each number on or off; shift lights in green to red or in the theme's colours; the start-up sweep.
+  * **Numbers and details:** seven number fonts; the scale under each number on or off; shift lights in green to red or in the theme's colors; the start-up sweep.
   * **Brightness:** a day and a night level, and the night hours.
 * **Dash tab**
   * **Units:** imperial or metric.
@@ -153,10 +160,10 @@ It does not hide or alter any fault codes or emissions data.
 PhantomDASH and Ghostwerks are names of this product and its maker. Simos.app is a separate product by its own developer. PhantomDASH works beside it through the PhantomCAN dongle; it is not made, sponsored, endorsed or supported by them.
 
 
-## Credits and licences
+## Credits and licenses
 
-PhantomDASH itself is released under the **MIT licence** (see [LICENSE](LICENSE)), Copyright (c) 2026 Ethan Crouse (Ghostwerks). The source code is kept in a private repository; this page holds the README, the release files and the licence texts.
+PhantomDASH itself is released under the **MIT license** (see [LICENSE](LICENSE)), Copyright (c) 2026 Ethan Crouse (Ghostwerks). The source code is kept in a private repository; this page holds the README, the release files and the license texts.
 
-PhantomDASH is built on open-source work, used under the licences named in [licenses/THIRD_PARTY.md](licenses/THIRD_PARTY.md) (full texts):
+PhantomDASH is built on open-source work, used under the licenses named in [licenses/THIRD_PARTY.md](licenses/THIRD_PARTY.md) (full texts):
 LVGL (MIT), the QR code generator by Project Nayuki (MIT), stb_truetype, the Fira Sans, DSEG seven-segment, Barlow, Saira, Chakra Petch and Inter fonts (SIL Open Font License 1.1) and ESP-IDF (Apache 2.0 and others).
 The dongle is a separate product; its README lists its own credits.
