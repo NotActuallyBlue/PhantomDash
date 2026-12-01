@@ -13,6 +13,8 @@
 * **HSL when your tune has it,** mode 22 when it doesn't. It figures out your car and picks for you.
 * **Hands off while driving:** settings lock above 10 mph, so nobody fiddles with it on the move.
 
+*Why does this exist? [Here's the story](https://github.com/NotActuallyBlue/PhantomCAN#why-i-built-this).*
+
 **It comes ready to use,** with its firmware and the list of values installed. Firmware updates will show up in this page's
 [Releases](../../releases) (`phantomdash.bin` and a checksum file). Until the first one, what your dash came with is the newest.
 
