@@ -9,7 +9,7 @@
 
 * **Gauges you read at a glance:** four or six big numbers, a shift-light bar, and colors that turn yellow, then red, when something's off.
 * **Made for tuned cars:** warning limits set for a Stage 1 or Stage 2 EA888 out of the box, and you can enter your own tune's numbers.
-* **Looks right day and night:** eleven themes that switch at sunset by themselves, seven number fonts, and brightness that follows the clock.
+* **Looks right day and night:** eleven themes, with a day one and a night one that switch at the hours you set, seven number fonts, and brightness that follows the clock.
 * **HSL when your tune has it,** mode 22 when it doesn't. It figures out your car and picks for you.
 * **Hands off while driving:** settings lock above 10 mph, so nobody fiddles with it on the move.
 
