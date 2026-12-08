@@ -40,17 +40,18 @@
 * **Warning colors:** a gauge turns yellow, then red. Most cars this dash goes into are tuned, so it comes with limits for an EA888 Gen 3 on a Stage 1 or Stage 2 tune: yellow where a stock or Stage 1 car reaches its limit, red at a Stage 2 ceiling (for example boost 1.85 / 2.05 bar, 26.8 / 29.7 psi; turbo speed 189 / 212 thousand rpm, and higher for an IS38 turbo, which the dash recognizes from your car or you choose on the phone page; coolant 110 / 116 °C, 230 / 241 °F; oil 125 / 135 °C, 257 / 275 °F; lambda yellow at 0.85 and below, red at 0.75). Set your own tune's values on the phone page; one tap goes back to these. A gauge in the red also flashes its frame, so it catches your eye when you are not looking at it.
 * **Max values:** each gauge shows the highest value since the dash started (the lowest for knock). Clear them from the phone page.
 * **Brightness:** a day and a night level, set from the phone page; the night level follows the dash's clock. The screen also says why the gauges are empty: NO DONGLE, CAR OFF or NO DATA.
-* **While a phone app has the car:** when Simos.app connects to the dongle, the dash shows an idle screen with the logo, the time and **DONGLE ACTIVE · APP CONNECTED**, and goes back to the gauges a few seconds after the app disconnects.
+* **While you log with PhantomLOG:** the gauges stay live, filled from what PhantomLOG is reading. They need to read the car the same way (HSL or mode 22); if they don't, PhantomLOG tells you once how to match them.
+* **While Simos.app has the car:** when Simos.app connects to the dongle (or a flash starts), the dash shows an idle screen with the logo, the time and **DONGLE ACTIVE · APP CONNECTED**, and goes back to the gauges a few seconds after the app disconnects.
 
   ![The idle screen while Simos.app has the car](img/app_connected.png)
 
-* **Set up from your phone:** pair the dongle, choose the gauges, theme, units, the engine list, the clock, update the firmware, and load a new list of values if you are sent one (no computer needed). The dash is a live view; it does not record (logging is done in Simos.app).
+* **Set up from your phone:** pair the dongle, choose the gauges, theme, units, the engine list, the clock, update the firmware, and load a new list of values if you are sent one (no computer needed). The dash is a live view; it does not record (logging is done in PhantomLOG or Simos.app).
 * **ECU detection:** the dash reads which ECU the car has (through the dongle) and picks the matching list of values by itself. You can still choose by hand.
 * **Pure gauge view while driving:** above 10 mph the phone page refuses changes, so nobody fiddles with it on the move.
 
 ## What you need
 
-* A **PhantomCAN dongle** in the car's OBD-II port, in Simos mode, its normal mode (see the dongle's README). The dash does not read the car itself. While a phone app (Simos.app) is connected to the dongle, the dash shows its idle screen (**APP CONNECTED**); the gauges come back a few seconds after the app disconnects.
+* A **PhantomCAN dongle** in the car's OBD-II port, in Simos mode, its normal mode (see the dongle's README). The dash does not read the car itself. While Simos.app is connected to the dongle, the dash shows its idle screen (**APP CONNECTED**); the gauges come back a few seconds after the app disconnects. With PhantomLOG the gauges stay live.
 * The dash: a 5-inch 800 x 480 ESP32-S3 display board from Waveshare running PhantomDASH, powered over USB Type-C.
 * A **phone** with a browser (any phone).
 
@@ -79,8 +80,8 @@ When the dash starts it shows a welcome screen with two QR codes:
 
 1. Scan the **first code** with your phone's camera to join the dash's Wi-Fi (the network name and password are printed under it). The dash keeps its password, so your phone joins by itself next time.
 2. Scan the **second code** (or open `http://192.168.4.1/`) to open the phone page. If your phone says "connected without internet" and shows nothing, tap the network's **Manage router** link (Android) or open the address in the browser.
-3. The welcome screen leaves a few seconds after the page opens (or after three minutes), and **it is shown only on the first start**: once the page has been opened the dash remembers that and later starts go straight to the gauges.
-4. To see the welcome screen again (the Wi-Fi name, password and page address), **reset the dash twice within a few seconds** (press RESET twice, or switch the power off and on twice). The BOOT button cannot be used for this on this board.
+3. The welcome screen leaves a few seconds after the page opens (or after three minutes). It comes back each time the dash starts until you turn it off: on the phone page, under **Phone & Wi-Fi**, switch off **Show welcome screen on start-up**. Then the dash goes straight to the gauges.
+4. To see the welcome screen once more (the Wi-Fi name, password and page address), **press RESET on the dash twice within 3 seconds** (or switch the power off and on twice). The BOOT button cannot be used for this on this board.
 
 ## The phone page
 
@@ -144,7 +145,7 @@ If the problem may be the dongle's side, send its log too (see the PhantomCAN do
 | The gauges show `--` and **CAR OFF** | The dongle hears nothing on the car's network (ignition off). The values come back when the car wakes. |
 | The gauges show `--` and **NO DATA** | The dongle is linked, but no values have come for a few seconds: the car is not answering it. If it stays, turn the ignition off and on, or unplug the dongle and plug it back in, and send both logs (see [Sending a log](#sending-a-log)). |
 | The gauges show `--` | The dongle is connected but the car has not answered yet, or the value is not offered by the list in use. |
-| The idle screen (logo and **APP CONNECTED**) stays | A phone app (Simos.app) is still connected to the dongle, perhaps in the background on your phone: close it. The gauges come back a few seconds after it disconnects. If the dongle lost power during the app session, the dash shows **NO DONGLE** after an hour, or at once when the ignition is turned off and on. |
+| The idle screen (logo and **APP CONNECTED**) stays | Simos.app is still connected to the dongle, perhaps in the background on your phone: close it. The gauges come back a few seconds after it disconnects. If the dongle lost power during the app session, the dash shows **NO DONGLE** after an hour, or at once when the ignition is turned off and on. |
 | An HSL list shows nothing | The ECU or the gearbox didn't accept HSL (it needs a tune with the HSL patch). Choose a mode 22 list, or turn on automatic, which does so by itself. |
 | The night brightness never changes | It needs the dash's clock. The clock sets itself from your phone when you open the page, but it keeps the time with the power off only if a coin cell (CR927) sits in the board's battery holder. |
 | The page says "No list of values loaded" | Load the list file (`.pdv`) you were sent under **Update**, LIST OF VALUES. |
