@@ -10,7 +10,7 @@
 * **Gauges you read at a glance:** four or six big numbers, a shift-light bar, and colors that turn yellow, then red, when something's off.
 * **Made for tuned cars:** warning limits set for a Stage 1 or Stage 2 EA888 out of the box, and you can enter your own tune's numbers.
 * **Looks right day and night:** eleven themes, with a day one and a night one that switch at the hours you set, seven number fonts, and brightness that follows the clock.
-* **HSL when your tune has it,** mode 22 when it doesn't. It figures out your car and picks for you.
+* **HSL when your tune has it,** Mode 22 when it doesn't. It figures out your car and picks for you.
 * **Hands off while driving:** settings lock above 10 mph, so nobody fiddles with it on the move.
 
 *Why does this exist? [Here's the story](https://github.com/NotActuallyBlue/PhantomCAN#why-i-built-this).*
@@ -40,7 +40,7 @@
 * **Warning colors:** a gauge turns yellow, then red. Most cars this dash goes into are tuned, so it comes with limits for an EA888 Gen 3 on a Stage 1 or Stage 2 tune: yellow where a stock or Stage 1 car reaches its limit, red at a Stage 2 ceiling (for example boost 1.85 / 2.05 bar, 26.8 / 29.7 psi; turbo speed 189 / 212 thousand rpm, and higher for an IS38 turbo, which the dash recognizes from your car or you choose on the phone page; coolant 110 / 116 °C, 230 / 241 °F; oil 125 / 135 °C, 257 / 275 °F; lambda yellow at 0.85 and below, red at 0.75). Set your own tune's values on the phone page; one tap goes back to these. A gauge in the red also flashes its frame, so it catches your eye when you are not looking at it.
 * **Max values:** each gauge shows the highest value since the dash started (the lowest for knock). Clear them from the phone page.
 * **Brightness:** a day and a night level, set from the phone page; the night level follows the dash's clock. The screen also says why the gauges are empty: NO DONGLE, CAR OFF or NO DATA.
-* **While you log with PhantomLOG:** the gauges stay live, filled from what PhantomLOG is reading. They need to read the car the same way (HSL or mode 22); if they don't, PhantomLOG tells you once how to match them.
+* **While you log with PhantomLOG:** the gauges stay live, filled from what PhantomLOG is reading. They need to read the car the same way (HSL or Mode 22); if they don't, PhantomLOG tells you once how to match them.
 * **While Simos.app has the car:** when Simos.app connects to the dongle (or a flash starts), the dash shows an idle screen with the logo, the time and **DONGLE ACTIVE · APP CONNECTED**, and goes back to the gauges a few seconds after the app disconnects.
 
   ![The idle screen while Simos.app has the car](img/app_connected.png)
@@ -67,7 +67,7 @@ PhantomDASH reads what the ECU answers to standard diagnostic requests, through 
 
 Other engines and cars may work with the OBD-II list (the standard emissions-related values).
 
-**Kinds of lists.** Mode 22 lists (the ECU's standard identifiers) are what the dash uses by default. HSL lists (high-speed logging, marked "(HSL)" in the list picker) need a tune with the HSL patch; the dongle supports them for the ECU and the DSG (TCU). On automatic, a module that refuses HSL gets its mode 22 list instead.
+**Kinds of lists.** Mode 22 lists (the ECU's standard identifiers) are what the dash uses by default. HSL lists (high-speed logging, marked "(HSL)" in the list picker) need a tune with the HSL patch; the dongle supports them for the ECU and the DSG (TCU). On automatic, a module that refuses HSL gets its Mode 22 list instead.
 
 
 ## First start
@@ -93,7 +93,7 @@ It looks and works like your phone's own settings: grouped lists, switches and s
   * **Status:** the ECU the dongle found, the list in use, the dongle link.
   * **Gauges:** tap a gauge to choose what it shows from the list; clear the max values.
   * **Warning limits:** for each gauge shown, the stock yellow and red limits and where they come from, and fields to set your own if your car is tuned (**Stock** goes back).
-  * **Engine list:** automatic (the dash picks the list from the car: the faster HSL list when your tune's software has one, else mode 22) or choose by hand. **Automatic follows** the engine (the default) or the DSG; the dash shows one of them at a time, and with the DSG it still reads engine speed and road speed from the engine for the shift lights and the driving lock. Switching between them clears the gauges the other list does not have, so set your gauges again afterwards.
+  * **Engine list:** automatic (the dash picks the list from the car: the faster HSL list when your tune's software has one, else Mode 22) or choose by hand. **Automatic follows** the engine (the default) or the DSG; the dash shows one of them at a time, and with the DSG it still reads engine speed and road speed from the engine for the shift lights and the driving lock. Switching between them clears the gauges the other list does not have, so set your gauges again afterwards.
 * **Look tab**
   * **Theme:** automatic day and night (choose a day theme and a night theme), or one theme always.
   * **Layout:** Quad, Grid or Focus; Open (thin lines between the gauges) or Cards.
@@ -146,7 +146,7 @@ If the problem may be the dongle's side, send its log too (see the PhantomCAN do
 | The gauges show `--` and **NO DATA** | The dongle is linked, but no values have come for a few seconds: the car is not answering it. If it stays, turn the ignition off and on, or unplug the dongle and plug it back in, and send both logs (see [Sending a log](#sending-a-log)). |
 | The gauges show `--` | The dongle is connected but the car has not answered yet, or the value is not offered by the list in use. |
 | The idle screen (logo and **APP CONNECTED**) stays | Simos.app is still connected to the dongle, perhaps in the background on your phone: close it. The gauges come back a few seconds after it disconnects. If the dongle lost power during the app session, the dash shows **NO DONGLE** after an hour, or at once when the ignition is turned off and on. |
-| An HSL list shows nothing | The ECU or the transmission didn't accept HSL (it needs a tune with the HSL patch). Choose a mode 22 list, or turn on automatic, which does so by itself. |
+| An HSL list shows nothing | The ECU or TCU declined HSL (requires an HSL-patched tune). Choose a Mode 22 list, or leave **Engine list** on Automatic for automatic fallback. |
 | The night brightness never changes | It needs the dash's clock. The clock sets itself from your phone when you open the page, but it keeps the time with the power off only if a coin cell (CR927) sits in the board's battery holder. |
 | The page says "No list of values loaded" | Load the list file (`.pdv`) you were sent under **Update**, LIST OF VALUES. |
 | "Not while driving" | The car is moving faster than 10 mph; slow down or stop. |
